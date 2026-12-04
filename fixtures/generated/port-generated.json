@@ -1,0 +1,1099 @@
+{
+  "schema": "cc-yard-port-pack/v2",
+  "scenarioId": "port-generated-gen-42",
+  "title": "生成场景 seed=42（2 车）",
+  "description": "由 src/generate-scenario.mjs 确定性生成的可替换输入，组合验证双网关可见、旧网关离线与安全配置更新。",
+  "generatedBy": "src/generate-scenario.mjs",
+  "seed": 42,
+  "simulation": {
+    "startTime": "2026-12-05T20:35:00.000Z",
+    "decisionAt": "2026-12-05T22:06:00.000Z",
+    "settleAt": "2026-12-05T22:10:00.000Z",
+    "probeMinReports": 2,
+    "probeSpanMs": 90000,
+    "probeFreshMs": 180000,
+    "drainMaxMs": 600000,
+    "offlineGraceMs": 30000,
+    "lateWindowMs": 600000,
+    "gapTimeMs": 1800000,
+    "contactFreshMs": 600000,
+    "dualWindowMs": 300000
+  },
+  "gateways": [
+    {
+      "id": "gw-old",
+      "name": "生成·旧区网关",
+      "area": "OLD",
+      "position": {
+        "x": 252,
+        "y": 849
+      },
+      "coverageRadius": 760
+    },
+    {
+      "id": "gw-new",
+      "name": "生成·新区网关",
+      "area": "NEW",
+      "position": {
+        "x": 1607,
+        "y": 403
+      },
+      "coverageRadius": 760
+    },
+    {
+      "id": "gw-mid",
+      "name": "生成·通道网关",
+      "area": "MID",
+      "position": {
+        "x": 993,
+        "y": 601
+      },
+      "coverageRadius": 320
+    }
+  ],
+  "zones": [
+    {
+      "id": "work-old",
+      "name": "生成旧作业面",
+      "kind": "work_area",
+      "polygon": [
+        [
+          0,
+          650
+        ],
+        [
+          650,
+          650
+        ],
+        [
+          650,
+          1200
+        ],
+        [
+          0,
+          1200
+        ]
+      ]
+    },
+    {
+      "id": "work-mid",
+      "name": "生成中央通道",
+      "kind": "work_area",
+      "polygon": [
+        [
+          600,
+          450
+        ],
+        [
+          1250,
+          450
+        ],
+        [
+          1250,
+          750
+        ],
+        [
+          600,
+          750
+        ]
+      ]
+    },
+    {
+      "id": "work-new",
+      "name": "生成新作业面",
+      "kind": "work_area",
+      "polygon": [
+        [
+          1150,
+          0
+        ],
+        [
+          2000,
+          0
+        ],
+        [
+          2000,
+          550
+        ],
+        [
+          1150,
+          550
+        ]
+      ]
+    },
+    {
+      "id": "rz-base",
+      "name": "生成基座禁行区",
+      "kind": "restricted",
+      "polygon": [
+        [
+          120,
+          760
+        ],
+        [
+          420,
+          760
+        ],
+        [
+          420,
+          1020
+        ],
+        [
+          120,
+          1020
+        ]
+      ]
+    },
+    {
+      "id": "rz-extra",
+      "name": "生成新增禁行区",
+      "kind": "restricted",
+      "polygon": [
+        [
+          1350,
+          300
+        ],
+        [
+          1600,
+          300
+        ],
+        [
+          1600,
+          520
+        ],
+        [
+          1350,
+          520
+        ]
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "dev-gen-42-hero",
+      "kind": "vehicle_tracker",
+      "hardwareEpoch": "hw-gen-42",
+      "registeredAt": "2026-11-25T08:00:00.000Z"
+    },
+    {
+      "id": "dev-gen-42-1",
+      "kind": "vehicle_tracker",
+      "hardwareEpoch": "hw-gen-42-1",
+      "registeredAt": "2026-11-25T08:10:00.000Z"
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicleId": "V-gen-42-H",
+      "plate": "生成港·H42",
+      "deviceId": "dev-gen-42-hero",
+      "fleetId": "fleet-gen-42",
+      "kind": "straddle_carrier",
+      "initialGatewayId": "gw-old",
+      "shift": {
+        "shiftId": "shift-gen-42-hero",
+        "startsAt": "2026-12-05T21:00:00.000Z",
+        "endsAt": "2026-12-06T00:00:00.000Z"
+      },
+      "driver": {
+        "driverId": "drv-gen-42-h",
+        "name": "生成驾驶员",
+        "validFrom": "2026-12-05T21:00:00.000Z",
+        "validTo": "2026-12-06T00:00:00.000Z"
+      },
+      "allowedZones": [
+        {
+          "zoneId": "work-old",
+          "validFrom": "2026-12-05T21:00:00.000Z",
+          "validTo": "2026-12-06T00:00:00.000Z"
+        },
+        {
+          "zoneId": "work-mid",
+          "validFrom": "2026-12-05T21:00:00.000Z",
+          "validTo": "2026-12-06T00:00:00.000Z"
+        },
+        {
+          "zoneId": "work-new",
+          "validFrom": "2026-12-05T21:00:00.000Z",
+          "validTo": "2026-12-06T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "vehicleId": "V-gen-42-1",
+      "plate": "生成港·101",
+      "deviceId": "dev-gen-42-1",
+      "fleetId": "fleet-gen-42",
+      "kind": "terminal_tractor",
+      "initialGatewayId": "gw-new",
+      "shift": {
+        "shiftId": "shift-gen-42-1",
+        "startsAt": "2026-12-05T21:00:00.000Z",
+        "endsAt": "2026-12-06T00:00:00.000Z"
+      },
+      "driver": {
+        "driverId": "drv-gen-42-1",
+        "name": "生成司机1",
+        "validFrom": "2026-12-05T21:00:00.000Z",
+        "validTo": "2026-12-06T00:00:00.000Z"
+      },
+      "allowedZones": [
+        {
+          "zoneId": "work-mid",
+          "validFrom": "2026-12-05T21:00:00.000Z",
+          "validTo": "2026-12-06T00:00:00.000Z"
+        },
+        {
+          "zoneId": "work-new",
+          "validFrom": "2026-12-05T21:00:00.000Z",
+          "validTo": "2026-12-06T00:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "configReleases": [
+    {
+      "configId": "cfg-gen",
+      "version": "v1",
+      "revision": 1,
+      "kind": "restricted_zones",
+      "issuedAt": "2026-12-05T20:40:00.000Z",
+      "targets": [
+        "dev-gen-42-hero",
+        "dev-gen-42-1"
+      ],
+      "zones": [
+        "rz-base"
+      ],
+      "note": "生成基线"
+    },
+    {
+      "configId": "cfg-gen",
+      "version": "v2",
+      "revision": 2,
+      "kind": "restricted_zones",
+      "issuedAt": "2026-12-05T21:45:00.000Z",
+      "targets": [
+        "dev-gen-42-hero",
+        "dev-gen-42-1"
+      ],
+      "zones": [
+        "rz-base",
+        "rz-extra"
+      ],
+      "note": "生成的班次中安全更新"
+    }
+  ],
+  "stream": [
+    {
+      "eventId": "e-gen-42-001",
+      "messageId": "m-gen-42--hero-cfg-v1",
+      "deviceId": "dev-gen-42-hero",
+      "type": "config_ack",
+      "sequence": 1,
+      "observedAt": "2026-12-05T20:45:00.000Z",
+      "receivedAt": "2026-12-05T20:45:05.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "configId": "cfg-gen",
+        "version": "v1",
+        "revision": 1,
+        "result": "applied",
+        "appliedAt": "2026-12-05T20:45:00.000Z"
+      }
+    },
+    {
+      "eventId": "e-gen-42-002",
+      "messageId": "m-gen-42--42-1-cfg-v1",
+      "deviceId": "dev-gen-42-1",
+      "type": "config_ack",
+      "sequence": 1,
+      "observedAt": "2026-12-05T20:46:00.000Z",
+      "receivedAt": "2026-12-05T20:46:05.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "configId": "cfg-gen",
+        "version": "v1",
+        "revision": 1,
+        "result": "applied",
+        "appliedAt": "2026-12-05T20:46:00.000Z"
+      }
+    },
+    {
+      "eventId": "e-gen-42-003",
+      "messageId": "m-gen-42--42-1-s1",
+      "deviceId": "dev-gen-42-1",
+      "type": "track_packet",
+      "sequence": 1,
+      "observedAt": "2026-12-05T21:05:00.000Z",
+      "receivedAt": "2026-12-05T21:05:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1800,
+          "y": 150
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-004",
+      "messageId": "m-gen-42--42-1-s2",
+      "deviceId": "dev-gen-42-1",
+      "type": "track_packet",
+      "sequence": 2,
+      "observedAt": "2026-12-05T21:20:00.000Z",
+      "receivedAt": "2026-12-05T21:20:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1850,
+          "y": 250
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-005",
+      "messageId": "m-gen-42--42-1-s3",
+      "deviceId": "dev-gen-42-1",
+      "type": "track_packet",
+      "sequence": 3,
+      "observedAt": "2026-12-05T21:35:00.000Z",
+      "receivedAt": "2026-12-05T21:35:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1900,
+          "y": 350
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-006",
+      "messageId": "m-gen-42--42-1-s4",
+      "deviceId": "dev-gen-42-1",
+      "type": "track_packet",
+      "sequence": 4,
+      "observedAt": "2026-12-05T21:50:00.000Z",
+      "receivedAt": "2026-12-05T21:50:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1850,
+          "y": 480
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-007",
+      "messageId": "m-gen-42--42-1-s5",
+      "deviceId": "dev-gen-42-1",
+      "type": "track_packet",
+      "sequence": 5,
+      "observedAt": "2026-12-05T22:02:00.000Z",
+      "receivedAt": "2026-12-05T22:02:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1750,
+          "y": 480
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-008",
+      "messageId": "m-gen-42--42-1-cfg-v2",
+      "deviceId": "dev-gen-42-1",
+      "type": "config_ack",
+      "sequence": 2,
+      "observedAt": "2026-12-05T21:46:00.000Z",
+      "receivedAt": "2026-12-05T21:46:05.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "configId": "cfg-gen",
+        "version": "v2",
+        "revision": 2,
+        "result": "applied",
+        "appliedAt": "2026-12-05T21:46:00.000Z"
+      }
+    },
+    {
+      "eventId": "e-gen-42-009",
+      "messageId": "m-gen-42--hero-s1",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 1,
+      "observedAt": "2026-12-05T21:05:00.000Z",
+      "receivedAt": "2026-12-05T21:05:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 150,
+          "y": 1080
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-010",
+      "messageId": "m-gen-42--hero-s2",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 2,
+      "observedAt": "2026-12-05T21:15:00.000Z",
+      "receivedAt": "2026-12-05T21:15:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 300,
+          "y": 900
+        },
+        "speed": 10,
+        "note": "进入 rz-base，v1 实时告警"
+      }
+    },
+    {
+      "eventId": "e-gen-42-011",
+      "messageId": "m-gen-42--hero-s3",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 3,
+      "observedAt": "2026-12-05T21:25:00.000Z",
+      "receivedAt": "2026-12-05T21:25:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 450,
+          "y": 900
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-012",
+      "messageId": "m-gen-42--hero-s4",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 4,
+      "observedAt": "2026-12-05T21:35:00.000Z",
+      "receivedAt": "2026-12-05T21:35:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 620,
+          "y": 780
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-013",
+      "messageId": "m-gen-42--hero-s5",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 5,
+      "observedAt": "2026-12-05T21:44:00.000Z",
+      "receivedAt": "2026-12-05T21:44:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 760,
+          "y": 680
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-014",
+      "messageId": "m-gen-42--hero-s5",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 5,
+      "observedAt": "2026-12-05T21:44:00.000Z",
+      "receivedAt": "2026-12-05T21:44:04.000Z",
+      "gatewayId": "gw-mid",
+      "payload": {
+        "position": {
+          "x": 760,
+          "y": 680
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-015",
+      "messageId": "m-gen-42--hero-s6",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 6,
+      "observedAt": "2026-12-05T21:48:00.000Z",
+      "receivedAt": "2026-12-05T21:48:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 950,
+          "y": 600
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-016",
+      "messageId": "m-gen-42--hero-s6",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 6,
+      "observedAt": "2026-12-05T21:48:00.000Z",
+      "receivedAt": "2026-12-05T21:48:04.000Z",
+      "gatewayId": "gw-mid",
+      "payload": {
+        "position": {
+          "x": 950,
+          "y": 600
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-017",
+      "messageId": "m-gen-42--hero-s6",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 6,
+      "observedAt": "2026-12-05T21:48:00.000Z",
+      "receivedAt": "2026-12-05T21:48:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 950,
+          "y": 600
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-018",
+      "messageId": "m-gen-42--hero-s7",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 7,
+      "observedAt": "2026-12-05T21:50:00.000Z",
+      "receivedAt": "2026-12-05T21:50:04.000Z",
+      "gatewayId": "gw-mid",
+      "payload": {
+        "position": {
+          "x": 1050,
+          "y": 620
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-019",
+      "messageId": "m-gen-42--hero-s7",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 7,
+      "observedAt": "2026-12-05T21:50:00.000Z",
+      "receivedAt": "2026-12-05T21:50:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1050,
+          "y": 620
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-020",
+      "messageId": "m-gen-42--hero-s9",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 9,
+      "observedAt": "2026-12-05T21:54:00.000Z",
+      "receivedAt": "2026-12-05T21:54:04.000Z",
+      "gatewayId": "gw-mid",
+      "payload": {
+        "position": {
+          "x": 1250,
+          "y": 560
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-021",
+      "messageId": "m-gen-42--hero-s9",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 9,
+      "observedAt": "2026-12-05T21:54:00.000Z",
+      "receivedAt": "2026-12-05T21:54:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1250,
+          "y": 560
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-022",
+      "messageId": "m-gen-42--hero-s10",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 10,
+      "observedAt": "2026-12-05T21:56:00.000Z",
+      "receivedAt": "2026-12-05T21:56:04.000Z",
+      "gatewayId": "gw-mid",
+      "payload": {
+        "position": {
+          "x": 1050,
+          "y": 620
+        },
+        "speed": 10,
+        "note": "坐标往返：第二次到达 W"
+      }
+    },
+    {
+      "eventId": "e-gen-42-023",
+      "messageId": "m-gen-42--hero-s10",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 10,
+      "observedAt": "2026-12-05T21:56:00.000Z",
+      "receivedAt": "2026-12-05T21:56:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1050,
+          "y": 620
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-024",
+      "messageId": "m-gen-42--hero-s11",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 11,
+      "observedAt": "2026-12-05T21:58:00.000Z",
+      "receivedAt": "2026-12-05T21:58:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1380,
+          "y": 480
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-025",
+      "messageId": "m-gen-42--hero-s12",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 12,
+      "observedAt": "2026-12-05T22:00:00.000Z",
+      "receivedAt": "2026-12-05T22:00:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1480,
+          "y": 440
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-026",
+      "messageId": "m-gen-42--hero-s13",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 13,
+      "observedAt": "2026-12-05T22:02:00.000Z",
+      "receivedAt": "2026-12-05T22:02:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1580,
+          "y": 400
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-027",
+      "messageId": "m-gen-42--hero-s14",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 14,
+      "observedAt": "2026-12-05T22:04:00.000Z",
+      "receivedAt": "2026-12-05T22:04:04.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "position": {
+          "x": 1700,
+          "y": 420
+        },
+        "speed": 10
+      }
+    },
+    {
+      "eventId": "e-gen-42-028",
+      "messageId": "m-gen-42-req",
+      "deviceId": "dev-gen-42-hero",
+      "type": "handover_requested",
+      "sequence": 200,
+      "observedAt": "2026-12-05T21:38:00.000Z",
+      "receivedAt": "2026-12-05T21:38:06.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "reason": "generator-transition",
+        "strongestGateway": "gw-new"
+      }
+    },
+    {
+      "eventId": "e-gen-42-029",
+      "messageId": "m-gen-42-op",
+      "deviceId": "dev-gen-42-hero",
+      "type": "operator_action",
+      "sequence": 201,
+      "observedAt": "2026-12-05T21:40:00.000Z",
+      "receivedAt": "2026-12-05T21:40:00.000Z",
+      "payload": {
+        "action": "request_takeover",
+        "handoverId": "HO-gen-42-HERO",
+        "deviceId": "dev-gen-42-hero",
+        "toGatewayId": "gw-new",
+        "by": "生成调度"
+      }
+    },
+    {
+      "eventId": "e-gen-42-030",
+      "messageId": "m-gen-42-seen-30",
+      "deviceId": "dev-gen-42-hero",
+      "type": "gateway_seen",
+      "sequence": 129,
+      "observedAt": "2026-12-05T21:40:20.000Z",
+      "receivedAt": "2026-12-05T21:40:22.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "gatewayId": "gw-new",
+        "rssi": -60,
+        "contact": "stable"
+      }
+    },
+    {
+      "eventId": "e-gen-42-031",
+      "messageId": "m-gen-42-seen-31",
+      "deviceId": "dev-gen-42-hero",
+      "type": "gateway_seen",
+      "sequence": 130,
+      "observedAt": "2026-12-05T21:41:50.000Z",
+      "receivedAt": "2026-12-05T21:41:52.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "gatewayId": "gw-new",
+        "rssi": -57,
+        "contact": "stable"
+      }
+    },
+    {
+      "eventId": "e-gen-42-032",
+      "messageId": "m-gen-42-seen-32",
+      "deviceId": "dev-gen-42-hero",
+      "type": "gateway_seen",
+      "sequence": 131,
+      "observedAt": "2026-12-05T21:43:00.002Z",
+      "receivedAt": "2026-12-05T21:43:02.002Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "gatewayId": "gw-new",
+        "rssi": -55,
+        "contact": "stable"
+      }
+    },
+    {
+      "eventId": "e-gen-42-033",
+      "messageId": "m-gen-42-off",
+      "deviceId": "dev-gen-42-hero",
+      "type": "gateway_status",
+      "sequence": 202,
+      "observedAt": "2026-12-05T21:50:24.000Z",
+      "receivedAt": "2026-12-05T21:50:29.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "gatewayId": "gw-old",
+        "status": "offline",
+        "reason": "生成的旧网关突发离线"
+      }
+    },
+    {
+      "eventId": "e-gen-42-034",
+      "messageId": "m-gen-42-cv2late",
+      "deviceId": "dev-gen-42-hero",
+      "type": "config_ack",
+      "sequence": 2,
+      "observedAt": "2026-12-05T21:46:00.000Z",
+      "receivedAt": "2026-12-05T22:03:00.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "configId": "cfg-gen",
+        "version": "v2",
+        "revision": 2,
+        "result": "applied",
+        "appliedAt": "2026-12-05T21:46:00.000Z",
+        "commandId": "cmd-cfg-cfg-gen-v2",
+        "forwardedBy": "relay-gen"
+      }
+    },
+    {
+      "eventId": "e-gen-42-035",
+      "messageId": "m-gen-42--hero-s5",
+      "deviceId": "dev-gen-42-hero",
+      "type": "track_packet",
+      "sequence": 5,
+      "observedAt": "2026-12-05T21:44:00.000Z",
+      "receivedAt": "2026-12-05T22:03:02.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "position": {
+          "x": 760,
+          "y": 680
+        },
+        "speed": 10,
+        "forwardedBy": "relay-gen",
+        "cacheBatch": {
+          "batchId": "B-gen-42",
+          "partial": true,
+          "seqRange": [
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "eventId": "e-gen-42-036",
+      "messageId": "m-gen-42-drain",
+      "deviceId": "dev-gen-42-hero",
+      "type": "command_receipt",
+      "sequence": 3,
+      "observedAt": "2026-12-05T21:50:12.000Z",
+      "receivedAt": "2026-12-05T22:03:04.000Z",
+      "gatewayId": "gw-old",
+      "payload": {
+        "commandId": "cmd-drain-HO-gen-42-HERO",
+        "handoverId": "HO-gen-42-HERO",
+        "result": "drained",
+        "drainComplete": true,
+        "cacheStats": {
+          "tracks": 1,
+          "receipts": 2
+        },
+        "forwardedBy": "relay-gen"
+      }
+    },
+    {
+      "eventId": "e-gen-42-037",
+      "messageId": "m-gen-42-ack1",
+      "deviceId": "dev-gen-42-hero",
+      "type": "operator_action",
+      "sequence": 203,
+      "observedAt": "2026-12-05T21:58:00.000Z",
+      "receivedAt": "2026-12-05T21:58:00.000Z",
+      "payload": {
+        "action": "ack_alarm",
+        "alarmId": "ALM:dev-gen-42-hero:v1:rz-base:s2",
+        "by": "生成安全员"
+      }
+    },
+    {
+      "eventId": "e-gen-42-038",
+      "messageId": "m-gen-42-ack2",
+      "deviceId": "dev-gen-42-hero",
+      "type": "operator_action",
+      "sequence": 204,
+      "observedAt": "2026-12-05T22:04:30.000Z",
+      "receivedAt": "2026-12-05T22:04:30.000Z",
+      "payload": {
+        "action": "ack_alarm",
+        "alarmId": "ALM:dev-gen-42-hero:v2:rz-extra:s11",
+        "by": "生成安全员"
+      }
+    },
+    {
+      "eventId": "e-gen-42-039",
+      "messageId": "m-gen-42-seen-39",
+      "deviceId": "dev-gen-42-hero",
+      "type": "gateway_seen",
+      "sequence": 138,
+      "observedAt": "2026-12-05T22:05:20.000Z",
+      "receivedAt": "2026-12-05T22:05:22.000Z",
+      "gatewayId": "gw-new",
+      "payload": {
+        "gatewayId": "gw-new",
+        "rssi": -52,
+        "contact": "stable"
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "id": "gen-no-errors",
+      "desc": "生成包无摄入错误",
+      "check": "run_errors",
+      "equals": 0
+    },
+    {
+      "id": "gen-hero-eligible",
+      "desc": "主车清理后可接单",
+      "check": "eligible",
+      "deviceId": "dev-gen-42-hero",
+      "at": "2026-12-05T22:06:00.000Z",
+      "value": true
+    },
+    {
+      "id": "gen-hero-responsible",
+      "desc": "负责网关切换到 gw-new",
+      "check": "responsible_gateway",
+      "deviceId": "dev-gen-42-hero",
+      "gatewayId": "gw-new",
+      "at": "2026-12-05T22:00:00.000Z"
+    },
+    {
+      "id": "gen-handover-offline",
+      "desc": "旧网关离线兜底提交",
+      "check": "handover_status",
+      "deviceId": "dev-gen-42-hero",
+      "status": "committed",
+      "reason": "old-gateway-offline"
+    },
+    {
+      "id": "gen-effective-v2",
+      "desc": "迟到回执后实际生效 v2",
+      "check": "effective_config",
+      "deviceId": "dev-gen-42-hero",
+      "version": "v2",
+      "at": "2026-12-05T22:00:00.000Z"
+    },
+    {
+      "id": "gen-points-13",
+      "desc": "规范点 13 个",
+      "check": "point_count",
+      "deviceId": "dev-gen-42-hero",
+      "count": 13
+    },
+    {
+      "id": "gen-missing-8",
+      "desc": "seq8 缺失",
+      "check": "missing_sequences",
+      "deviceId": "dev-gen-42-hero",
+      "sequences": [
+        8
+      ]
+    },
+    {
+      "id": "gen-dual",
+      "desc": "双网关观测序号集合",
+      "check": "dual_sequences",
+      "deviceId": "dev-gen-42-hero",
+      "sequences": [
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "exact": true
+    },
+    {
+      "id": "gen-triple",
+      "desc": "seq6 三网关共见",
+      "check": "multi_gateway_sequences",
+      "deviceId": "dev-gen-42-hero",
+      "minGateways": 3,
+      "sequences": [
+        6
+      ]
+    },
+    {
+      "id": "gen-revisit",
+      "desc": "坐标往返保留",
+      "check": "coordinate_revisit",
+      "deviceId": "dev-gen-42-hero",
+      "x": 1050,
+      "y": 620,
+      "minVisits": 2,
+      "sequences": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "gen-alarms-2",
+      "desc": "两条告警",
+      "check": "alarm_count",
+      "deviceId": "dev-gen-42-hero",
+      "count": 2
+    },
+    {
+      "id": "gen-base-alarm",
+      "desc": "基座告警 v1 实时已确认",
+      "check": "alarm",
+      "deviceId": "dev-gen-42-hero",
+      "zoneId": "rz-base",
+      "version": "v1",
+      "status": "acknowledged",
+      "detection": "live",
+      "acknowledged": true
+    },
+    {
+      "id": "gen-extra-alarm",
+      "desc": "新增区告警 v2 补判已确认",
+      "check": "alarm",
+      "deviceId": "dev-gen-42-hero",
+      "zoneId": "rz-extra",
+      "version": "v2",
+      "status": "acknowledged",
+      "detection": "late-reconciliation",
+      "acknowledged": true
+    },
+    {
+      "id": "gen-late-closed",
+      "desc": "迟到收集事项闭合",
+      "check": "item_status",
+      "itemId": "item:late-collection:HO-gen-42-HERO",
+      "status": "resolved"
+    },
+    {
+      "id": "gen-no-blocking",
+      "desc": "主车无阻断事项",
+      "check": "no_open_blocking_items",
+      "deviceId": "dev-gen-42-hero"
+    },
+    {
+      "id": "gen-naive",
+      "desc": "朴素单网关基线丢失至少 4 点",
+      "check": "naive_lost_points",
+      "deviceId": "dev-gen-42-hero",
+      "minLost": 4
+    },
+    {
+      "id": "gen-dev-gen-42-1-eligible",
+      "desc": "生成港·101 背景车可接单",
+      "check": "eligible",
+      "deviceId": "dev-gen-42-1",
+      "at": "2026-12-05T22:00:00.000Z",
+      "value": true
+    }
+  ]
+}

@@ -1,13 +1,20 @@
 {
   "name": "cc-yard-tracker-handover",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "description": "港区牵引车终端登记、网关接管、缓存轨迹归并与禁行区配置同步的本地合成回放服务（Node.js 零第三方依赖）",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
+    "start": "node src/server.mjs",
     "validate": "node src/validate-fixture.mjs fixtures/scenario.json",
+    "replay": "node src/replay-cli.mjs fixtures/port-alpha-dual-gateway.json",
+    "replay:alpha": "node src/replay-cli.mjs fixtures/port-alpha-dual-gateway.json",
+    "replay:beta": "node src/replay-cli.mjs fixtures/port-beta-basin-night.json",
+    "generate": "node src/generate-scenario.mjs --seed 42 --out fixtures/generated/port-generated.json",
     "test": "node --test"
-  }
+  },
+  "license": "MIT"
 }

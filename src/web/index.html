@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>港区终端登记 · 网关接管 · 轨迹归并 · 配置同步控制台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⚓</span>
+      <div>
+        <h1>港区移动机械定位交接控制台</h1>
+        <div class="brand-sub">终端登记 · 网关接管 · 缓存轨迹归并 · 禁行区版本同步 <span class="tag tag-local">本地合成回放</span></div>
+      </div>
+    </div>
+    <div class="replay-bar" role="toolbar" aria-label="回放控制">
+      <label class="ctrl">场景
+        <select id="packSelect" aria-label="选择场景包"></select>
+      </label>
+      <button id="btnLoad" class="btn" title="加载选中的场景包并重置">加载</button>
+      <button id="btnPlay" class="btn btn-primary" title="按虚拟时钟播放">▶ 播放</button>
+      <button id="btnPause" class="btn" title="暂停播放">⏸ 暂停</button>
+      <button id="btnStep" class="btn" title="处理下一条脚本记录">单步</button>
+      <button id="btnReset" class="btn" title="重新加载当前场景">重置</button>
+      <label class="ctrl">速度
+        <select id="speedSelect" aria-label="回放速度">
+          <option value="30000">慢速 ×150</option>
+          <option value="120000" selected>标准 ×600</option>
+          <option value="600000">极速 ×3000</option>
+        </select>
+      </label>
+      <button id="btnVerify" class="btn btn-accent" title="无头完整运行并校验场景自带期望">✓ 运行验证</button>
+    </div>
+  </header>
+
+  <div class="clockbar">
+    <div class="clock-item">回放时钟 <strong id="clock">—</strong></div>
+    <div class="clock-item">进度 <strong id="progress">0/0</strong></div>
+    <div class="clock-item" id="playState"><span class="dot dot-idle"></span>未加载</div>
+    <div class="clock-spacer"></div>
+    <div class="clock-item hint" id="packTitle">请加载场景包</div>
+  </div>
+
+  <main class="layout">
+    <section class="col col-left" aria-label="车队与结论">
+      <div class="tiles" id="tiles"></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>车辆 / 班次 / 接单结论</h2>
+          <span class="muted">点击行查看详情</span>
+        </div>
+        <div class="table-wrap">
+          <table class="fleet-table" id="fleetTable">
+            <thead>
+              <tr>
+                <th>车辆 / 终端</th>
+                <th>驾驶人·班次</th>
+                <th>负责网关</th>
+                <th>实际配置</th>
+                <th>缺口</th>
+                <th>未闭事项</th>
+                <th>结论</th>
+              </tr>
+            </thead>
+            <tbody id="fleetBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>调度操作（选中车辆）</h2></div>
+        <div id="actionPanel" class="action-panel">
+          <p class="muted">先在上方选择一台车辆。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="col col-center" aria-label="轨迹地图与时间线">
+      <div class="card map-card">
+        <div class="card-head map-head">
+          <h2 id="mapTitle">港区平面 · 归并轨迹</h2>
+          <div class="legend" id="legend" aria-label="图例"></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="map" role="img" aria-label="港区合成地图：禁行区、网关覆盖、归并轨迹与缺口"></canvas>
+          <div id="mapTip" class="map-tip" hidden></div>
+        </div>
+        <div class="map-foot" id="mapFoot"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>交接 / 配置 / 告警时间线</h2><span class="muted" id="timelineDevice"></span></div>
+        <div id="timeline" class="timeline-wrap"></div>
+      </div>
+    </section>
+
+    <aside class="col col-right" aria-label="详情与事项">
+      <div class="card" id="detailCard">
+        <div class="card-head"><h2>终端详情</h2></div>
+        <div id="detailBody"><p class="muted">选择车辆后展示登记身份、有效期、配置版本与覆盖缺口。</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>交接中未闭合事项</h2><span class="badge" id="itemCountBadge">0</span></div>
+        <div id="itemsList" class="items-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>审计流水</h2></div>
+        <div id="auditList" class="audit-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal" id="verifyModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+      <div class="modal-head">
+        <h2 id="verifyTitle">场景验证报告</h2>
+        <button class="btn" id="btnCloseVerify">关闭</button>
+      </div>
+      <div id="verifyBody" class="verify-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+{
+  "schema": "cc-yard-port-pack/v2",
+  "scenarioId": "port-beta-basin-night",
+  "title": "Beta 港区（另一套输入）：夜班换区、旧网关失联与未生效配置",
+  "description": "与 Alpha 完全不同的车辆、网关、班次与坐标输入：夜班车队 3 台牵引车、3 个网关。主车 BETA-01 从北区岸桥网关 N1 切换到南区堆场网关 S2，中央通道网关 M3 参与观测；N1 在排空窗口中突然离线且没有迟到回执（迟到窗口到期自动闭合，不永久阻塞）；安全更新 v2 终端只回 received 未 applied，因此穿越新增泵房区不应按 v2 告警；早期穿越基线罐区产生的 v1 告警无人确认。第三台车的驾驶人授权在 21:45 到期。最终调度结论应为暂缓接单，证明判定不是写死的成功剧本。",
+  "capturedAt": "2026-12-02T23:30:00.000Z",
+  "simulation": {
+    "startTime": "2026-12-02T20:30:00.000Z",
+    "decisionAt": "2026-12-02T22:00:00.000Z",
+    "settleAt": "2026-12-02T22:20:00.000Z",
+    "probeMinReports": 2,
+    "probeSpanMs": 90000,
+    "probeFreshMs": 180000,
+    "probeTimeoutMs": 300000,
+    "drainMaxMs": 480000,
+    "offlineGraceMs": 30000,
+    "lateWindowMs": 600000,
+    "gapTimeMs": 1800000,
+    "contactFreshMs": 600000,
+    "dualWindowMs": 300000
+  },
+  "gateways": [
+    { "id": "GW-N1", "name": "北区岸桥网关", "area": "N-北岸", "position": { "x": 300, "y": 900 }, "coverageRadius": 650 },
+    { "id": "GW-S2", "name": "南区堆场网关", "area": "S-南岸", "position": { "x": 1300, "y": 300 }, "coverageRadius": 650 },
+    { "id": "GW-M3", "name": "中央通道网关", "area": "M-中央通道", "position": { "x": 800, "y": 600 }, "coverageRadius": 320 }
+  ],
+  "zones": [
+    { "id": "zn-north", "name": "北区作业面（允许区）", "kind": "work_area", "polygon": [[0, 600], [700, 600], [700, 1200], [0, 1200]] },
+    { "id": "zn-corridor", "name": "中央通道（允许区）", "kind": "work_area", "polygon": [[600, 480], [1100, 480], [1100, 720], [600, 720]] },
+    { "id": "zn-south", "name": "南区堆场（允许区）", "kind": "work_area", "polygon": [[1000, 0], [1600, 0], [1600, 600], [1000, 600]] },
+    { "id": "rz-crane-base", "name": "岸桥基座禁行区", "kind": "restricted", "polygon": [[120, 700], [420, 700], [420, 1000], [120, 1000]] },
+    { "id": "rz-pump-house", "name": "中央泵房禁行区（v2 新增）", "kind": "restricted", "polygon": [[880, 520], [1080, 520], [1080, 700], [880, 700]] }
+  ],
+  "devices": [
+    { "id": "dev-beta-01", "kind": "vehicle_tracker", "hardwareEpoch": "hw-b1", "registeredAt": "2026-11-20T09:00:00.000Z" },
+    { "id": "dev-beta-02", "kind": "vehicle_tracker", "hardwareEpoch": "hw-b2", "registeredAt": "2026-11-20T09:10:00.000Z" },
+    { "id": "dev-beta-03", "kind": "vehicle_tracker", "hardwareEpoch": "hw-b3", "registeredAt": "2026-11-20T09:20:00.000Z" }
+  ],
+  "vehicles": [
+    {
+      "vehicleId": "V-B7788", "plate": "浙港B·7788", "deviceId": "dev-beta-01", "fleetId": "fleet-beta-night",
+      "kind": "straddle_carrier", "initialGatewayId": "GW-N1",
+      "shift": { "shiftId": "shift-beta-night-01", "startsAt": "2026-12-02T21:00:00.000Z", "endsAt": "2026-12-03T00:00:00.000Z" },
+      "driver": { "driverId": "drv-zhouheng", "name": "周衡", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" },
+      "allowedZones": [
+        { "zoneId": "zn-north", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" },
+        { "zoneId": "zn-corridor", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" },
+        { "zoneId": "zn-south", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" }
+      ]
+    },
+    {
+      "vehicleId": "V-B3120", "plate": "浙港B·3120", "deviceId": "dev-beta-02", "fleetId": "fleet-beta-night",
+      "kind": "terminal_tractor", "initialGatewayId": "GW-S2",
+      "shift": { "shiftId": "shift-beta-night-02", "startsAt": "2026-12-02T21:00:00.000Z", "endsAt": "2026-12-03T00:00:00.000Z" },
+      "driver": { "driverId": "drv-hejie", "name": "何洁", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" },
+      "allowedZones": [
+        { "zoneId": "zn-corridor", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" },
+        { "zoneId": "zn-south", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" }
+      ]
+    },
+    {
+      "vehicleId": "V-B5566", "plate": "浙港B·5566", "deviceId": "dev-beta-03", "fleetId": "fleet-beta-night",
+      "kind": "terminal_tractor", "initialGatewayId": "GW-N1",
+      "shift": { "shiftId": "shift-beta-night-03", "startsAt": "2026-12-02T21:00:00.000Z", "endsAt": "2026-12-03T00:00:00.000Z" },
+      "driver": { "driverId": "drv-gaojun", "name": "高军", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-02T21:45:00.000Z", "note": "驾驶人临时换班，授权 21:45 到期" },
+      "allowedZones": [
+        { "zoneId": "zn-north", "validFrom": "2026-12-02T21:00:00.000Z", "validTo": "2026-12-03T00:00:00.000Z" }
+      ]
+    }
+  ],
+  "configReleases": [
+    {
+      "configId": "cfg-beta-safety", "version": "v1", "revision": 1, "kind": "restricted_zones",
+      "issuedAt": "2026-12-02T20:40:00.000Z", "targets": ["dev-beta-01", "dev-beta-02", "dev-beta-03"],
+      "zones": ["rz-crane-base"], "note": "夜班基线：岸桥基座禁行"
+    },
+    {
+      "configId": "cfg-beta-safety", "version": "v2", "revision": 2, "kind": "restricted_zones",
+      "issuedAt": "2026-12-02T21:45:00.000Z", "targets": ["dev-beta-01", "dev-beta-02", "dev-beta-03"],
+      "zones": ["rz-crane-base", "rz-pump-house"], "note": "夜班中新增中央泵房禁行；BETA-01 仅 received 未 applied"
+    }
+  ],
+  "stream": [
+    {
+      "eventId": "e-bv1-01", "messageId": "m-bv1-01", "deviceId": "dev-beta-01", "type": "config_ack", "sequence": 1,
+      "observedAt": "2026-12-02T20:45:00.000Z", "receivedAt": "2026-12-02T20:45:05.000Z", "gatewayId": "GW-N1",
+      "payload": { "configId": "cfg-beta-safety", "version": "v1", "revision": 1, "result": "applied", "appliedAt": "2026-12-02T20:45:00.000Z" }
+    },
+    {
+      "eventId": "e-bv2-01", "messageId": "m-bv2-01", "deviceId": "dev-beta-02", "type": "config_ack", "sequence": 1,
+      "observedAt": "2026-12-02T20:46:00.000Z", "receivedAt": "2026-12-02T20:46:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "configId": "cfg-beta-safety", "version": "v1", "revision": 1, "result": "applied", "appliedAt": "2026-12-02T20:46:00.000Z" }
+    },
+    {
+      "eventId": "e-bv3-01", "messageId": "m-bv3-01", "deviceId": "dev-beta-03", "type": "config_ack", "sequence": 1,
+      "observedAt": "2026-12-02T20:47:00.000Z", "receivedAt": "2026-12-02T20:47:05.000Z", "gatewayId": "GW-N1",
+      "payload": { "configId": "cfg-beta-safety", "version": "v1", "revision": 1, "result": "applied", "appliedAt": "2026-12-02T20:47:00.000Z" }
+    },
+    {
+      "eventId": "e-b3t1", "messageId": "m-b3-s01", "deviceId": "dev-beta-03", "type": "track_packet", "sequence": 1,
+      "observedAt": "2026-12-02T21:05:00.000Z", "receivedAt": "2026-12-02T21:05:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 200, "y": 1050 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t1", "messageId": "m-bs-s01", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 1,
+      "observedAt": "2026-12-02T21:05:00.000Z", "receivedAt": "2026-12-02T21:05:06.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 150, "y": 1080 }, "speed": 12 }
+    },
+    {
+      "eventId": "e-b2t1", "messageId": "m-b2-s01", "deviceId": "dev-beta-02", "type": "track_packet", "sequence": 1,
+      "observedAt": "2026-12-02T21:05:00.000Z", "receivedAt": "2026-12-02T21:05:08.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1200, "y": 180 }, "speed": 9 }
+    },
+    {
+      "eventId": "e-b1t2", "messageId": "m-bs-s02", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 2,
+      "observedAt": "2026-12-02T21:15:00.000Z", "receivedAt": "2026-12-02T21:15:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 300, "y": 900 }, "speed": 8, "note": "进入已生效 v1 的岸桥基座禁行区，应实时告警且无人确认" }
+    },
+    {
+      "eventId": "e-b3t2", "messageId": "m-b3-s02", "deviceId": "dev-beta-03", "type": "track_packet", "sequence": 2,
+      "observedAt": "2026-12-02T21:20:00.000Z", "receivedAt": "2026-12-02T21:20:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 350, "y": 1050 }, "speed": 11 }
+    },
+    {
+      "eventId": "e-b2t2", "messageId": "m-b2-s02", "deviceId": "dev-beta-02", "type": "track_packet", "sequence": 2,
+      "observedAt": "2026-12-02T21:25:00.000Z", "receivedAt": "2026-12-02T21:25:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1300, "y": 220 }, "speed": 8 }
+    },
+    {
+      "eventId": "e-b1t3", "messageId": "m-bs-s03", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 3,
+      "observedAt": "2026-12-02T21:25:00.000Z", "receivedAt": "2026-12-02T21:25:06.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 450, "y": 900 }, "speed": 13 }
+    },
+    {
+      "eventId": "e-b3t3", "messageId": "m-b3-s03", "deviceId": "dev-beta-03", "type": "track_packet", "sequence": 3,
+      "observedAt": "2026-12-02T21:35:00.000Z", "receivedAt": "2026-12-02T21:35:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 500, "y": 1020 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t4", "messageId": "m-bs-s04", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 4,
+      "observedAt": "2026-12-02T21:35:00.000Z", "receivedAt": "2026-12-02T21:35:06.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 600, "y": 780 }, "speed": 12 }
+    },
+    {
+      "eventId": "e-b1-req", "messageId": "m-bs-req", "deviceId": "dev-beta-01", "type": "handover_requested", "sequence": 20,
+      "observedAt": "2026-12-02T21:38:00.000Z", "receivedAt": "2026-12-02T21:38:06.000Z", "gatewayId": "GW-S2",
+      "payload": { "reason": "north-to-south-night-transition", "strongestGateway": "GW-S2" }
+    },
+    {
+      "eventId": "e-b3t4", "messageId": "m-b3-s04", "deviceId": "dev-beta-03", "type": "track_packet", "sequence": 4,
+      "observedAt": "2026-12-02T21:42:00.000Z", "receivedAt": "2026-12-02T21:42:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 600, "y": 1080 }, "speed": 9 }
+    },
+    {
+      "eventId": "e-b1-op-req", "messageId": "m-bs-op", "deviceId": "dev-beta-01", "type": "operator_action", "sequence": 21,
+      "observedAt": "2026-12-02T21:40:00.000Z", "receivedAt": "2026-12-02T21:40:00.000Z",
+      "payload": {
+        "action": "request_takeover", "handoverId": "HO-BETA-01", "deviceId": "dev-beta-01",
+        "toGatewayId": "GW-S2", "by": "调度员·李澈", "reason": "夜班北岸→南岸换区，S2 联系稳定"
+      }
+    },
+    {
+      "eventId": "e-b1-gs-s1", "messageId": "m-bs-gs1", "deviceId": "dev-beta-01", "type": "gateway_seen", "sequence": 22,
+      "observedAt": "2026-12-02T21:40:20.000Z", "receivedAt": "2026-12-02T21:40:22.000Z", "gatewayId": "GW-S2",
+      "payload": { "gatewayId": "GW-S2", "rssi": -60, "contact": "stable" }
+    },
+    {
+      "eventId": "e-b1-gs-s2", "messageId": "m-bs-gs2", "deviceId": "dev-beta-01", "type": "gateway_seen", "sequence": 23,
+      "observedAt": "2026-12-02T21:41:30.000Z", "receivedAt": "2026-12-02T21:41:32.000Z", "gatewayId": "GW-S2",
+      "payload": { "gatewayId": "GW-S2", "rssi": -57, "contact": "stable" }
+    },
+    {
+      "eventId": "e-b1-gs-s3", "messageId": "m-bs-gs3", "deviceId": "dev-beta-01", "type": "gateway_seen", "sequence": 24,
+      "observedAt": "2026-12-02T21:42:40.000Z", "receivedAt": "2026-12-02T21:42:42.000Z", "gatewayId": "GW-S2",
+      "payload": { "gatewayId": "GW-S2", "rssi": -55, "contact": "stable" }
+    },
+    {
+      "eventId": "e-b1t5", "messageId": "m-bs-s05", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 5,
+      "observedAt": "2026-12-02T21:44:00.000Z", "receivedAt": "2026-12-02T21:44:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 720, "y": 680 }, "speed": 11 }
+    },
+    {
+      "eventId": "e-b1t5m", "messageId": "m-bs-s05", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 5,
+      "observedAt": "2026-12-02T21:44:00.000Z", "receivedAt": "2026-12-02T21:44:08.000Z", "gatewayId": "GW-M3",
+      "payload": { "position": { "x": 720, "y": 680 }, "speed": 11 }
+    },
+    {
+      "eventId": "e-b2t3", "messageId": "m-b2-s03", "deviceId": "dev-beta-02", "type": "track_packet", "sequence": 3,
+      "observedAt": "2026-12-02T21:45:00.000Z", "receivedAt": "2026-12-02T21:45:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1400, "y": 260 }, "speed": 7 }
+    },
+    {
+      "eventId": "e-b2-v2", "messageId": "m-b2-v2", "deviceId": "dev-beta-02", "type": "config_ack", "sequence": 2,
+      "observedAt": "2026-12-02T21:46:00.000Z", "receivedAt": "2026-12-02T21:46:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "configId": "cfg-beta-safety", "version": "v2", "revision": 2, "result": "applied", "appliedAt": "2026-12-02T21:46:00.000Z" }
+    },
+    {
+      "eventId": "e-b1-cv2", "messageId": "m-bs-cv2", "deviceId": "dev-beta-01", "type": "config_ack", "sequence": 2,
+      "observedAt": "2026-12-02T21:47:00.000Z", "receivedAt": "2026-12-02T21:47:05.000Z", "gatewayId": "GW-N1",
+      "payload": { "configId": "cfg-beta-safety", "version": "v2", "revision": 2, "result": "received", "note": "终端已收到 v2 推送，但应用回执尚未产生（随后旧网关离线）" }
+    },
+    {
+      "eventId": "e-b1t6a", "messageId": "m-bs-s06", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 6,
+      "observedAt": "2026-12-02T21:48:00.000Z", "receivedAt": "2026-12-02T21:48:04.000Z", "gatewayId": "GW-N1",
+      "payload": { "position": { "x": 820, "y": 620 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t6m", "messageId": "m-bs-s06", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 6,
+      "observedAt": "2026-12-02T21:48:00.000Z", "receivedAt": "2026-12-02T21:48:07.000Z", "gatewayId": "GW-M3",
+      "payload": { "position": { "x": 820, "y": 620 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t6s", "messageId": "m-bs-s06", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 6,
+      "observedAt": "2026-12-02T21:48:00.000Z", "receivedAt": "2026-12-02T21:48:10.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 820, "y": 620 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t7m", "messageId": "m-bs-s07", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 7,
+      "observedAt": "2026-12-02T21:50:00.000Z", "receivedAt": "2026-12-02T21:50:04.000Z", "gatewayId": "GW-M3",
+      "payload": { "position": { "x": 980, "y": 600 }, "speed": 9, "note": "进入 v2 新增泵房区，但 v2 未在本车生效，不产生 v2 告警" }
+    },
+    {
+      "eventId": "e-b1t7s", "messageId": "m-bs-s07", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 7,
+      "observedAt": "2026-12-02T21:50:00.000Z", "receivedAt": "2026-12-02T21:50:08.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 980, "y": 600 }, "speed": 9 }
+    },
+    {
+      "eventId": "e-b2t4", "messageId": "m-b2-s04", "deviceId": "dev-beta-02", "type": "track_packet", "sequence": 4,
+      "observedAt": "2026-12-02T21:55:00.000Z", "receivedAt": "2026-12-02T21:55:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1480, "y": 320 }, "speed": 6 }
+    },
+    {
+      "eventId": "e-b1-gsoff", "messageId": "m-bs-gsoff", "deviceId": "dev-beta-01", "type": "gateway_status", "sequence": 25,
+      "observedAt": "2026-12-02T21:50:20.000Z", "receivedAt": "2026-12-02T21:50:25.000Z", "gatewayId": "GW-N1",
+      "payload": { "gatewayId": "GW-N1", "status": "offline", "reason": "北区网关电源故障（合成），无排空回执" }
+    },
+    {
+      "eventId": "e-b1t9m", "messageId": "m-bs-s09", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 9,
+      "observedAt": "2026-12-02T21:52:00.000Z", "receivedAt": "2026-12-02T21:52:04.000Z", "gatewayId": "GW-M3",
+      "payload": { "position": { "x": 1060, "y": 580 }, "speed": 8 }
+    },
+    {
+      "eventId": "e-b1t9s", "messageId": "m-bs-s09", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 9,
+      "observedAt": "2026-12-02T21:52:00.000Z", "receivedAt": "2026-12-02T21:52:07.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1060, "y": 580 }, "speed": 8 }
+    },
+    {
+      "eventId": "e-b1-late5", "messageId": "m-bs-s05", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 5,
+      "observedAt": "2026-12-02T21:44:00.000Z", "receivedAt": "2026-12-02T21:56:00.000Z", "gatewayId": "GW-N1",
+      "payload": {
+        "position": { "x": 720, "y": 680 }, "speed": 11, "forwardedBy": "relay-north-2",
+        "cacheBatch": { "batchId": "NB-N1-3", "partial": true, "seqRange": [5, 5], "reason": "离线前最后缓存，经中继补传" }
+      }
+    },
+    {
+      "eventId": "e-b1t10m", "messageId": "m-bs-s10", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 10,
+      "observedAt": "2026-12-02T21:56:00.000Z", "receivedAt": "2026-12-02T21:56:04.000Z", "gatewayId": "GW-M3",
+      "payload": { "position": { "x": 980, "y": 600 }, "speed": 6, "note": "真实折返：第二次到达泵房附近坐标 (980,600)，序号 10" }
+    },
+    {
+      "eventId": "e-b1t10s", "messageId": "m-bs-s10", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 10,
+      "observedAt": "2026-12-02T21:56:00.000Z", "receivedAt": "2026-12-02T21:56:08.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 980, "y": 600 }, "speed": 6 }
+    },
+    {
+      "eventId": "e-b1t11", "messageId": "m-bs-s11", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 11,
+      "observedAt": "2026-12-02T21:58:00.000Z", "receivedAt": "2026-12-02T21:58:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1150, "y": 500 }, "speed": 12 }
+    },
+    {
+      "eventId": "e-b1-gs-final", "messageId": "m-bs-gsf", "deviceId": "dev-beta-01", "type": "gateway_seen", "sequence": 26,
+      "observedAt": "2026-12-02T21:59:30.000Z", "receivedAt": "2026-12-02T21:59:32.000Z", "gatewayId": "GW-S2",
+      "payload": { "gatewayId": "GW-S2", "rssi": -52, "contact": "stable" }
+    },
+    {
+      "eventId": "e-b2t5", "messageId": "m-b2-s05", "deviceId": "dev-beta-02", "type": "track_packet", "sequence": 5,
+      "observedAt": "2026-12-02T22:05:00.000Z", "receivedAt": "2026-12-02T22:05:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1420, "y": 400 }, "speed": 5 }
+    },
+    {
+      "eventId": "e-b1t12", "messageId": "m-bs-s12", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 12,
+      "observedAt": "2026-12-02T22:05:00.000Z", "receivedAt": "2026-12-02T22:05:06.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1250, "y": 420 }, "speed": 11 }
+    },
+    {
+      "eventId": "e-b1t13", "messageId": "m-bs-s13", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 13,
+      "observedAt": "2026-12-02T22:12:00.000Z", "receivedAt": "2026-12-02T22:12:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1350, "y": 350 }, "speed": 10 }
+    },
+    {
+      "eventId": "e-b1t14", "messageId": "m-bs-s14", "deviceId": "dev-beta-01", "type": "track_packet", "sequence": 14,
+      "observedAt": "2026-12-02T23:10:00.000Z", "receivedAt": "2026-12-02T23:10:04.000Z", "gatewayId": "GW-S2",
+      "payload": { "position": { "x": 1450, "y": 250 }, "speed": 8, "note": "作业间隔造成 58 分钟时间空洞" }
+    }
+  ],
+  "expectations": [
+    { "id": "beta-no-ingest-errors", "desc": "Beta 包全部记录处理成功", "check": "run_errors", "equals": 0 },
+    { "id": "beta-hero-blocked", "desc": "22:00 决策时刻主车因未确认告警与未生效配置暂缓接单", "check": "eligible", "deviceId": "dev-beta-01", "at": "2026-12-02T22:00:00.000Z", "value": false },
+    { "id": "beta-hero-decision-hold", "desc": "结论码为 hold", "check": "decision", "deviceId": "dev-beta-01", "at": "2026-12-02T22:00:00.000Z", "value": "hold" },
+    { "id": "beta-hero-block-codes", "desc": "阻断原因包含未确认越界告警与待应用配置", "check": "reason_codes_include", "deviceId": "dev-beta-01", "at": "2026-12-02T22:00:00.000Z", "codes": ["boundary-alarm-unack", "config-pending"] },
+    { "id": "beta-02-eligible", "desc": "配置正常应用的 BETA-02 可接单", "check": "eligible", "deviceId": "dev-beta-02", "at": "2026-12-02T22:00:00.000Z", "value": true },
+    { "id": "beta-03-driver-expired", "desc": "BETA-03 驾驶人授权 21:45 到期，结论为不可接单且原因可追溯", "check": "eligible", "deviceId": "dev-beta-03", "at": "2026-12-02T22:00:00.000Z", "value": false },
+    { "id": "beta-03-reason", "desc": "BETA-03 阻断原因包含驾驶人授权过期", "check": "reason_codes_include", "deviceId": "dev-beta-03", "at": "2026-12-02T22:00:00.000Z", "codes": ["driver-validity-expired"] },
+    { "id": "beta-responsible-s2", "desc": "旧网关离线兜底后主车负责网关为 GW-S2", "check": "responsible_gateway", "deviceId": "dev-beta-01", "gatewayId": "GW-S2", "at": "2026-12-02T22:00:00.000Z" },
+    { "id": "beta-handover-offline", "desc": "HO-BETA-01 以旧网关失联原因提交", "check": "handover_status", "deviceId": "dev-beta-01", "status": "committed", "reason": "old-gateway-offline" },
+    { "id": "beta-n1-offline", "desc": "GW-N1 离线", "check": "gateway_status", "gatewayId": "GW-N1", "status": "offline" },
+    { "id": "beta-s2-online", "desc": "GW-S2 在线", "check": "gateway_status", "gatewayId": "GW-S2", "status": "online" },
+    { "id": "beta-m3-online", "desc": "GW-M3 在线", "check": "gateway_status", "gatewayId": "GW-M3", "status": "online" },
+    { "id": "beta-effective-still-v1", "desc": "v2 仅 received 未 applied，主车实际生效仍是 v1（计划不能冒充生效）", "check": "effective_config", "deviceId": "dev-beta-01", "version": "v1", "at": "2026-12-02T22:00:00.000Z" },
+    { "id": "beta-planned-v2", "desc": "后台计划版本已是 v2", "check": "planned_config", "deviceId": "dev-beta-01", "version": "v2" },
+    { "id": "beta-crane-alarm-open-v1", "desc": "岸桥基座告警依据已生效 v1，状态 open、实时裁决", "check": "alarm", "deviceId": "dev-beta-01", "zoneId": "rz-crane-base", "version": "v1", "status": "open", "detection": "live", "acknowledged": false },
+    { "id": "beta-only-one-alarm", "desc": "泵房穿越不产生 v2 告警，主车仅 1 条告警", "check": "alarm_count", "deviceId": "dev-beta-01", "count": 1 },
+    { "id": "beta-13-points", "desc": "归并后 13 个规范点", "check": "point_count", "deviceId": "dev-beta-01", "count": 13 },
+    { "id": "beta-missing-seq-8", "desc": "seq8 在泵房附近全链路丢失", "check": "missing_sequences", "deviceId": "dev-beta-01", "sequences": [8] },
+    { "id": "beta-dual-sequences", "desc": "双网关观测序号 [5,6,7,9,10]", "check": "dual_sequences", "deviceId": "dev-beta-01", "sequences": [5, 6, 7, 9, 10], "exact": true },
+    { "id": "beta-triple-obs", "desc": "seq6 被三个网关同时观测", "check": "multi_gateway_sequences", "deviceId": "dev-beta-01", "minGateways": 3, "sequences": [6] },
+    { "id": "beta-roundtrip-revisit", "desc": "泵房附近坐标 (980,600) 的两次到达按序号 7/10 保留", "check": "coordinate_revisit", "deviceId": "dev-beta-01", "x": 980, "y": 600, "minVisits": 2, "sequences": [7, 10] },
+    { "id": "beta-config-item-open", "desc": "主车 v2 配置事项保持 open", "check": "item_status", "itemId": "item:config-pending:dev-beta-01:cfg-beta-safety@v2", "status": "open" },
+    { "id": "beta-open-codes", "desc": "全局未闭合事项包含两类阻断代码", "check": "open_item_codes", "codes": ["boundary-alarm-unack", "config-pending"] },
+    { "id": "beta-naive-loses", "desc": "只认 GW-S2 的朴素基线至少丢失 4 个北区轨迹点", "check": "naive_lost_points", "deviceId": "dev-beta-01", "minLost": 4 },
+    { "id": "beta-late-cache-merged", "desc": "N1 离线前缓存的 seq5 迟到副本已归并", "check": "late_evidence_merged", "eventId": "e-b1-late5" }
+  ],
+  "contractNotes": [
+    "本包用于证明同一套运行时可换用另一套车辆、网关、班次、驾驶人与轨迹输入。",
+    "Beta 的预期终态是暂缓接单：未确认告警与未应用配置必须真实影响调度结论。"
+  ]
+}

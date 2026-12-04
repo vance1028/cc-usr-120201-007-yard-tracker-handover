@@ -18,3 +18,15 @@
 ## 事件资料
 
 样例事件类型包括：`gateway_seen`, `track_packet`, `config_ack`, `handover_requested`, `shift_closed`。输入允许迟到和重复转发，调用方应保留原始记录以便复核。
+
+## 运行时场景包 v2
+
+本仓库的服务与回放器使用在上述信封之上扩展的 `cc-yard-port-pack/v2` 场景包，
+额外声明网关、区域几何、车辆/班次/驾驶人/允许区域的独立有效期、配置发布版本与机器可执行期望；
+字段语义、接管状态机、告警裁决与断言清单见 [`scenario-pack.md`](./scenario-pack.md)。
+
+- `fixtures/scenario.json`：本契约的 v1 资料包，由 `src/fixture-validator.mjs` 做结构校验，不参与业务状态判断。
+- `fixtures/port-alpha-dual-gateway.json`、`fixtures/port-beta-basin-night.json`：可完整回放的 v2 组合场景。
+- `src/generate-scenario.mjs`：按种子生成新的 v2 输入，用于验证“换一套车辆、网关、班次与轨迹”。
+
+v2 中 `track_packet.sequence` 明确为该轨迹包在设备+硬件代际内的递增序号；其他事件的 `sequence` 仅作设备消息序号，不进入轨迹归并序号空间。
